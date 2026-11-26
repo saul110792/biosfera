@@ -3,6 +3,7 @@ import { business, whatsappLink } from '../data/business';
 import { contactData } from '../data/pages';
 import { services } from '../data/services';
 import usePageTitle from '../hooks/usePageTitle';
+import { trackEvent } from '../utils/analytics';
 import PageHeading from '../components/PageHeading';
 import DreamCard from '../components/DreamCard';
 import ZonesSection from '../components/sections/ZonesSection';
@@ -30,11 +31,14 @@ export default function Contact() {
   // Sin backend: la solicitud se abre en WhatsApp (o en el correo, con el botón secundario)
   const sendWhatsapp = (e) => {
     e.preventDefault();
+    trackEvent('envio_formulario', { formulario: 'contacto', canal: 'whatsapp', servicio: e.target.elements.service.value || 'sin elegir' });
     window.open(whatsappLink(buildRequest(e.target)), '_blank', 'noopener');
   };
 
   const sendEmail = (e) => {
-    const body = encodeURIComponent(buildRequest(e.currentTarget.form));
+    const { form } = e.currentTarget;
+    trackEvent('envio_formulario', { formulario: 'contacto', canal: 'correo', servicio: form.elements.service.value || 'sin elegir' });
+    const body = encodeURIComponent(buildRequest(form));
     window.location.href = `mailto:${business.email}?subject=${encodeURIComponent('Solicitud de cotización - sitio web')}&body=${body}`;
   };
 

@@ -27,6 +27,10 @@ Otros comandos: `npm run build` (genera `dist/`), `npm run preview` (sirve el bu
 
 Los valores marcados como `PENDIENTE` deben reemplazarse con los datos reales antes de publicar.
 
+## Registro de visitas y contactos
+
+El sitio registra de forma anónima las visitas y los clics en WhatsApp, teléfono, correo y redes, y se consultan en `/registros`. La configuración (hoja de Google Sheets y clave de acceso) está en [docs/registro-de-eventos.md](docs/registro-de-eventos.md).
+
 ## Publicar en Render
 
 El repositorio incluye `render.yaml`, así que se puede crear como Blueprint:

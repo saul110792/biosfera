@@ -8,6 +8,11 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 22
+      # Registro de eventos (docs/registro-de-eventos.md); los valores se capturan en el panel de Render
+      - key: VITE_LOG_ENDPOINT
+        sync: false
+      - key: VITE_GA_ID
+        sync: false
     # SPA: cualquier ruta que no sea un archivo existente se sirve con index.html (React Router)
     routes:
       - type: rewrite

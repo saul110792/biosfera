@@ -3,6 +3,7 @@ import { footerData } from '../data/layout';
 import { whatsappLink } from '../data/business';
 import SmartLink from './SmartLink';
 import BrandLogo from './BrandLogo';
+import { trackEvent } from '../utils/analytics';
 import { ArrowUpRight } from './Icons';
 
 // variant: '' (inicio y servicios), 'cs_color_1' (páginas internas) o 'cs_color_2' (detalle de servicio)
@@ -14,6 +15,7 @@ export default function Footer({ variant = '' }) {
   const sendToWhatsapp = (e) => {
     e.preventDefault();
     const message = e.target.elements.message.value.trim();
+    trackEvent('envio_formulario', { formulario: 'pie_de_pagina', canal: 'whatsapp' });
     window.open(whatsappLink(message || undefined), '_blank', 'noopener');
     e.target.reset();
   };

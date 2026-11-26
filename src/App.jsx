@@ -15,7 +15,9 @@ import Contact from './pages/Contact';
 import Faq from './pages/Faq';
 import NotFound from './pages/NotFound';
 import ComingSoon from './pages/ComingSoon';
-import { siteConfig } from './data/site';
+import Logs from './pages/Logs';
+import { analyticsConfig, siteConfig } from './data/site';
+import { initAnalytics, trackPageView } from './utils/analytics';
 import HomeStyle2 from './pages/styles/HomeStyle2';
 import HomeStyle3 from './pages/styles/HomeStyle3';
 
@@ -24,11 +26,13 @@ export default function App() {
 
   useEffect(() => {
     AOS.init({ duration: 1200, delay: 0.2, disable: 'mobile', once: true });
+    initAnalytics();
   }, []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
     AOS.refreshHard();
+    trackPageView(pathname);
   }, [pathname]);
 
   return (
@@ -56,6 +60,8 @@ export default function App() {
       {/* Propuestas alternativas de página principal para que el cliente compare */}
       <Route path="/style2" element={<HomeStyle2 />} />
       <Route path="/style3" element={<HomeStyle3 />} />
+      {/* Consulta de registros de visitas y contactos (protegida con clave, sin enlace en el menú) */}
+      <Route path={analyticsConfig.logsPath} element={<Logs />} />
     </Routes>
   );
 }
